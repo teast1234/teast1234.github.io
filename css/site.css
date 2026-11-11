@@ -811,6 +811,40 @@ html[lang="en"] .latin {
   gap: 0.15rem;
 }
 
+.lineage-switch {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0;
+  margin: 0 0 0.35rem;
+  border: 1px solid var(--line);
+  background: rgba(26, 20, 16, 0.03);
+}
+
+.lineage-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  cursor: pointer;
+}
+
+.lineage-btn + .lineage-btn {
+  border-left: 1px solid var(--line);
+}
+
+.lineage-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.lineage-btn:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+}
+
 .model-body h3 {
   margin: 0;
   font-size: 1.2rem;

@@ -2,7 +2,7 @@
 
 适用范围：`D:\myblog` 个人博客（GitHub Pages：`teast1234.github.io`）。与 `generated_image/` 里的生图流水线分工不同：本文件管**站点发布与博物馆展厅**。
 
-更新日期：2026-10-29。
+更新日期：2026-11-11。
 
 ## 站点边界
 
@@ -120,7 +120,11 @@
 - 分页由 `js/site.js` 的 `[data-pager]` 驱动；壳层结构是 `.shelf` > `.model-card` + `.pager`。
 - 每页张数以 HTML 的 `data-page-size` 为准（当前为 `6`）；新增卡片时不要擅自改这个数字，除非用户点名。
 - 预览图素材约为竖版 2:3；展示保持竖版露脸，桌面三列、平板两列、窄屏一列。封面落在 `assets/models/{civitaiId}.jpg`，英文页用 `../assets/models/...`。
-- 动模型区 HTML/CSS/JS 后，按上文「改完必做回归」第 2 条验收。
+- **同一角色的 Illustrious / Pony 血脉合并为一张卡**，用卡片内 `.lineage-switch` 点击切换：换封面图，并把 Civitai 链到对应 `modelVersionId`。分页按「角色卡」计数，不要把两个血脉拆成两张卡占两格。
+  - Illustrious 封面：`assets/models/{civitaiId}.jpg`
+  - Pony 封面：`assets/models/{civitaiId}-pony.jpg`
+  - 仅有单一血脉时不放切换条。
+- 动模型区 HTML/CSS/JS 后，按上文「改完必做回归」第 2 条验收；若加了血脉切换，再点几张卡确认 Illustrious↔Pony 封面与 Civitai 链接会变。
 - 新增 LoRA 卡片：只加卡片与 `assets/models/` 预览图到货架最前，不要改分页脚本逻辑；加完确认每页张数与「上一页 / 下一页」仍正常。
 
 ## 发布约定

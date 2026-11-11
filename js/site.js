@@ -130,3 +130,22 @@ document.querySelectorAll("[data-pager]").forEach((group) => {
   });
   render();
 });
+
+// Same character, Illustrious / Pony bloodline: click switches cover + Civitai version.
+document.querySelectorAll("[data-lineage-card]").forEach((card) => {
+  const cover = card.querySelector("[data-lineage-cover]");
+  const civLink = card.querySelector("[data-lineage-civitai]");
+  const buttons = [...card.querySelectorAll(".lineage-btn[data-lineage]")];
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((other) => {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+      if (cover && btn.dataset.cover) cover.src = btn.dataset.cover;
+      if (civLink && btn.dataset.civitai) civLink.href = btn.dataset.civitai;
+      card.dataset.activeLineage = btn.dataset.lineage;
+    });
+  });
+});
