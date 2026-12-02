@@ -131,7 +131,7 @@ document.querySelectorAll("[data-pager]").forEach((group) => {
   render();
 });
 
-// Same character, Illustrious / Pony bloodline: click switches cover + Civitai version.
+// Same character, Illustrious / Pony / MOSS bloodline: click switches cover + Civitai version.
 document.querySelectorAll("[data-lineage-card]").forEach((card) => {
   const cover = card.querySelector("[data-lineage-cover]");
   const civLink = card.querySelector("[data-lineage-civitai]");
